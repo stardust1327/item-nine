@@ -1,7 +1,7 @@
 {
   "contract": "B",
   "schema_version": "1.3.0",
-  "generated_at": "2026-12-02T11:37:49Z",
+  "generated_at": "2026-12-05T02:47:08Z",
   "season": 2026,
   "week": 13,
   "model": {
@@ -60,7 +60,7 @@
       "week": 13,
       "game_type": "REG",
       "kickoff_utc": "2026-12-04T01:15:00Z",
-      "status": "scheduled",
+      "status": "final",
       "home_team": "LA",
       "away_team": "KC",
       "venue": {
@@ -71,30 +71,30 @@
       },
       "net_rest_days": 1,
       "market": {
-        "home_wp": 0.4503,
-        "away_wp": 0.5497,
-        "home_spread": 2.5,
-        "source": "odds_api",
-        "method": "h2h",
-        "books": 6,
-        "as_of": "2026-12-02T11:37:49Z"
+        "home_wp": 0.5198,
+        "away_wp": 0.4802,
+        "home_spread": -1.5,
+        "source": "nflverse_close",
+        "method": "nflverse_moneyline",
+        "books": null,
+        "as_of": null
       },
       "model": {
         "home_wp": 0.6403,
         "away_wp": 0.3597
       },
       "final": {
-        "home_wp": 0.4957,
-        "away_wp": 0.5043
+        "home_wp": 0.5486,
+        "away_wp": 0.4514
       },
       "pick": {
-        "team": "KC",
-        "side": "away",
-        "win_prob": 0.5043
+        "team": "LA",
+        "side": "home",
+        "win_prob": 0.5486
       },
-      "model_edge_pct": -19.0,
+      "model_edge_pct": 12.05,
       "value_team": "LA",
-      "value_edge_pct": 19.0,
+      "value_edge_pct": 12.05,
       "confidence_tier": "COIN FLIP",
       "top_drivers": [
         {
@@ -120,7 +120,10 @@
         }
       ],
       "imputed_inputs": [],
-      "result": null
+      "result": {
+        "home_score": 10,
+        "away_score": 17
+      }
     },
     {
       "game_id": "2026_13_CIN_CLE",
@@ -139,30 +142,30 @@
       },
       "net_rest_days": 0,
       "market": {
-        "home_wp": 0.2744,
-        "away_wp": 0.7256,
-        "home_spread": 6.5,
+        "home_wp": 0.2502,
+        "away_wp": 0.7498,
+        "home_spread": 7.0,
         "source": "odds_api",
         "method": "h2h",
         "books": 6,
-        "as_of": "2026-12-02T11:37:49Z"
+        "as_of": "2026-12-05T02:47:08Z"
       },
       "model": {
         "home_wp": 0.2874,
         "away_wp": 0.7126
       },
       "final": {
-        "home_wp": 0.2775,
-        "away_wp": 0.7225
+        "home_wp": 0.2591,
+        "away_wp": 0.7409
       },
       "pick": {
         "team": "CIN",
         "side": "away",
-        "win_prob": 0.7225
+        "win_prob": 0.7409
       },
-      "model_edge_pct": -1.3,
+      "model_edge_pct": -3.72,
       "value_team": "CLE",
-      "value_edge_pct": 1.3,
+      "value_edge_pct": 3.72,
       "confidence_tier": "LEAN",
       "top_drivers": [
         {
@@ -209,30 +212,30 @@
       },
       "net_rest_days": -3,
       "market": {
-        "home_wp": 0.307,
-        "away_wp": 0.693,
-        "home_spread": 5.5,
+        "home_wp": 0.2687,
+        "away_wp": 0.7313,
+        "home_spread": 6.5,
         "source": "odds_api",
         "method": "h2h",
         "books": 6,
-        "as_of": "2026-12-02T11:37:49Z"
+        "as_of": "2026-12-05T02:47:08Z"
       },
       "model": {
         "home_wp": 0.3374,
         "away_wp": 0.6626
       },
       "final": {
-        "home_wp": 0.3143,
-        "away_wp": 0.6857
+        "home_wp": 0.2851,
+        "away_wp": 0.7149
       },
       "pick": {
         "team": "DET",
         "side": "away",
-        "win_prob": 0.6857
+        "win_prob": 0.7149
       },
-      "model_edge_pct": -3.04,
+      "model_edge_pct": -6.87,
       "value_team": "ATL",
-      "value_edge_pct": 3.04,
+      "value_edge_pct": 6.87,
       "confidence_tier": "LEAN",
       "top_drivers": [
         {
@@ -280,30 +283,30 @@
       },
       "net_rest_days": -4,
       "market": {
-        "home_wp": 0.2759,
-        "away_wp": 0.7241,
-        "home_spread": 7.0,
+        "home_wp": 0.2956,
+        "away_wp": 0.7044,
+        "home_spread": 6.0,
         "source": "odds_api",
         "method": "h2h",
         "books": 6,
-        "as_of": "2026-12-02T11:37:49Z"
+        "as_of": "2026-12-05T02:47:08Z"
       },
       "model": {
         "home_wp": 0.3618,
         "away_wp": 0.6382
       },
       "final": {
-        "home_wp": 0.2964,
-        "away_wp": 0.7036
+        "home_wp": 0.3114,
+        "away_wp": 0.6886
       },
       "pick": {
         "team": "GB",
         "side": "away",
-        "win_prob": 0.7036
+        "win_prob": 0.6886
       },
-      "model_edge_pct": -8.59,
+      "model_edge_pct": -6.62,
       "value_team": "NO",
-      "value_edge_pct": 8.59,
+      "value_edge_pct": 6.62,
       "confidence_tier": "LEAN",
       "top_drivers": [
         {
@@ -348,30 +351,30 @@
       },
       "net_rest_days": 3,
       "market": {
-        "home_wp": 0.6301,
-        "away_wp": 0.3699,
-        "home_spread": -3.5,
+        "home_wp": 0.5952,
+        "away_wp": 0.4048,
+        "home_spread": -3.0,
         "source": "odds_api",
         "method": "h2h",
         "books": 6,
-        "as_of": "2026-12-02T11:37:49Z"
+        "as_of": "2026-12-05T02:47:08Z"
       },
       "model": {
         "home_wp": 0.4318,
         "away_wp": 0.5682
       },
       "final": {
-        "home_wp": 0.5828,
-        "away_wp": 0.4172
+        "home_wp": 0.5562,
+        "away_wp": 0.4438
       },
       "pick": {
         "team": "CHI",
         "side": "home",
-        "win_prob": 0.5828
+        "win_prob": 0.5562
       },
-      "model_edge_pct": -19.83,
+      "model_edge_pct": -16.34,
       "value_team": "JAX",
-      "value_edge_pct": 19.83,
+      "value_edge_pct": 16.34,
       "confidence_tier": "LEAN",
       "top_drivers": [
         {
@@ -418,30 +421,30 @@
       },
       "net_rest_days": -1,
       "market": {
-        "home_wp": 0.7428,
-        "away_wp": 0.2572,
-        "home_spread": -7.0,
+        "home_wp": 0.7191,
+        "away_wp": 0.2809,
+        "home_spread": -6.0,
         "source": "odds_api",
         "method": "h2h",
         "books": 6,
-        "as_of": "2026-12-02T11:37:49Z"
+        "as_of": "2026-12-05T02:47:08Z"
       },
       "model": {
         "home_wp": 0.5278,
         "away_wp": 0.4722
       },
       "final": {
-        "home_wp": 0.6915,
-        "away_wp": 0.3085
+        "home_wp": 0.6734,
+        "away_wp": 0.3266
       },
       "pick": {
         "team": "TB",
         "side": "home",
-        "win_prob": 0.6915
+        "win_prob": 0.6734
       },
-      "model_edge_pct": -21.5,
+      "model_edge_pct": -19.13,
       "value_team": "LAC",
-      "value_edge_pct": 21.5,
+      "value_edge_pct": 19.13,
       "confidence_tier": "STAT MISMATCH",
       "top_drivers": [
         {
@@ -488,30 +491,30 @@
       },
       "net_rest_days": 0,
       "market": {
-        "home_wp": 0.29,
-        "away_wp": 0.71,
+        "home_wp": 0.2809,
+        "away_wp": 0.7191,
         "home_spread": 6.5,
         "source": "odds_api",
         "method": "h2h",
         "books": 6,
-        "as_of": "2026-12-02T11:37:49Z"
+        "as_of": "2026-12-05T02:47:08Z"
       },
       "model": {
         "home_wp": 0.2842,
         "away_wp": 0.7158
       },
       "final": {
-        "home_wp": 0.2886,
-        "away_wp": 0.7114
+        "home_wp": 0.2817,
+        "away_wp": 0.7183
       },
       "pick": {
         "team": "SF",
         "side": "away",
-        "win_prob": 0.7114
+        "win_prob": 0.7183
       },
-      "model_edge_pct": 0.58,
-      "value_team": "SF",
-      "value_edge_pct": 0.58,
+      "model_edge_pct": -0.33,
+      "value_team": "NYG",
+      "value_edge_pct": 0.33,
       "confidence_tier": "LEAN",
       "top_drivers": [
         {
@@ -558,30 +561,30 @@
       },
       "net_rest_days": 0,
       "market": {
-        "home_wp": 0.3278,
-        "away_wp": 0.6722,
-        "home_spread": 4.5,
+        "home_wp": 0.3572,
+        "away_wp": 0.6428,
+        "home_spread": 3.5,
         "source": "odds_api",
         "method": "h2h",
         "books": 6,
-        "as_of": "2026-12-02T11:37:49Z"
+        "as_of": "2026-12-05T02:47:08Z"
       },
       "model": {
         "home_wp": 0.3816,
         "away_wp": 0.6184
       },
       "final": {
-        "home_wp": 0.3406,
-        "away_wp": 0.6594
+        "home_wp": 0.363,
+        "away_wp": 0.637
       },
       "pick": {
         "team": "WAS",
         "side": "away",
-        "win_prob": 0.6594
+        "win_prob": 0.637
       },
-      "model_edge_pct": -5.38,
+      "model_edge_pct": -2.44,
       "value_team": "TEN",
-      "value_edge_pct": 5.38,
+      "value_edge_pct": 2.44,
       "confidence_tier": "LEAN",
       "top_drivers": [
         {
@@ -628,30 +631,30 @@
       },
       "net_rest_days": 2,
       "market": {
-        "home_wp": 0.9141,
-        "away_wp": 0.0859,
-        "home_spread": -16.5,
+        "home_wp": 0.9087,
+        "away_wp": 0.0913,
+        "home_spread": -17.0,
         "source": "odds_api",
         "method": "h2h",
         "books": 6,
-        "as_of": "2026-12-02T11:37:49Z"
+        "as_of": "2026-12-05T02:47:08Z"
       },
       "model": {
         "home_wp": 0.63,
         "away_wp": 0.37
       },
       "final": {
-        "home_wp": 0.8463,
-        "away_wp": 0.1537
+        "home_wp": 0.8422,
+        "away_wp": 0.1578
       },
       "pick": {
         "team": "DEN",
         "side": "home",
-        "win_prob": 0.8463
+        "win_prob": 0.8422
       },
-      "model_edge_pct": -28.41,
+      "model_edge_pct": -27.87,
       "value_team": "MIA",
-      "value_edge_pct": 28.41,
+      "value_edge_pct": 27.87,
       "confidence_tier": "LOCK",
       "top_drivers": [
         {
@@ -698,30 +701,30 @@
       },
       "net_rest_days": -3,
       "market": {
-        "home_wp": 0.3419,
-        "away_wp": 0.6581,
-        "home_spread": 4.5,
+        "home_wp": 0.3562,
+        "away_wp": 0.6438,
+        "home_spread": 3.75,
         "source": "odds_api",
         "method": "h2h",
         "books": 6,
-        "as_of": "2026-12-02T11:37:49Z"
+        "as_of": "2026-12-05T02:47:08Z"
       },
       "model": {
         "home_wp": 0.4163,
         "away_wp": 0.5837
       },
       "final": {
-        "home_wp": 0.3596,
-        "away_wp": 0.6404
+        "home_wp": 0.3705,
+        "away_wp": 0.6295
       },
       "pick": {
         "team": "PHI",
         "side": "away",
-        "win_prob": 0.6404
+        "win_prob": 0.6295
       },
-      "model_edge_pct": -7.44,
+      "model_edge_pct": -6.01,
       "value_team": "ARI",
-      "value_edge_pct": 7.44,
+      "value_edge_pct": 6.01,
       "confidence_tier": "LEAN",
       "top_drivers": [
         {
@@ -769,30 +772,30 @@
       },
       "net_rest_days": -3,
       "market": {
-        "home_wp": 0.1902,
-        "away_wp": 0.8098,
-        "home_spread": 9.5,
+        "home_wp": 0.2025,
+        "away_wp": 0.7975,
+        "home_spread": 9.0,
         "source": "odds_api",
         "method": "h2h",
         "books": 6,
-        "as_of": "2026-12-02T11:37:49Z"
+        "as_of": "2026-12-05T02:47:08Z"
       },
       "model": {
         "home_wp": 0.6763,
         "away_wp": 0.3237
       },
       "final": {
-        "home_wp": 0.3062,
-        "away_wp": 0.6938
+        "home_wp": 0.3156,
+        "away_wp": 0.6844
       },
       "pick": {
         "team": "BUF",
         "side": "away",
-        "win_prob": 0.6938
+        "win_prob": 0.6844
       },
-      "model_edge_pct": -48.61,
+      "model_edge_pct": -47.38,
       "value_team": "NE",
-      "value_edge_pct": 48.61,
+      "value_edge_pct": 47.38,
       "confidence_tier": "STAT MISMATCH",
       "top_drivers": [
         {
@@ -839,30 +842,30 @@
       },
       "net_rest_days": 1,
       "market": {
-        "home_wp": 0.7127,
-        "away_wp": 0.2873,
-        "home_spread": -6.5,
+        "home_wp": 0.7371,
+        "away_wp": 0.2629,
+        "home_spread": -7.0,
         "source": "odds_api",
         "method": "h2h",
         "books": 6,
-        "as_of": "2026-12-02T11:37:49Z"
+        "as_of": "2026-12-05T02:47:08Z"
       },
       "model": {
         "home_wp": 0.6619,
         "away_wp": 0.3381
       },
       "final": {
-        "home_wp": 0.7005,
-        "away_wp": 0.2995
+        "home_wp": 0.7192,
+        "away_wp": 0.2808
       },
       "pick": {
         "team": "MIN",
         "side": "home",
-        "win_prob": 0.7005
+        "win_prob": 0.7192
       },
-      "model_edge_pct": -5.08,
+      "model_edge_pct": -7.52,
       "value_team": "CAR",
-      "value_edge_pct": 5.08,
+      "value_edge_pct": 7.52,
       "confidence_tier": "LEAN",
       "top_drivers": [
         {
@@ -907,30 +910,30 @@
       },
       "net_rest_days": 2,
       "market": {
-        "home_wp": 0.4472,
-        "away_wp": 0.5528,
-        "home_spread": 2.5,
+        "home_wp": 0.4521,
+        "away_wp": 0.5479,
+        "home_spread": 2.0,
         "source": "odds_api",
         "method": "h2h",
         "books": 6,
-        "as_of": "2026-12-02T11:37:49Z"
+        "as_of": "2026-12-05T02:47:08Z"
       },
       "model": {
         "home_wp": 0.3865,
         "away_wp": 0.6135
       },
       "final": {
-        "home_wp": 0.4327,
-        "away_wp": 0.5673
+        "home_wp": 0.4365,
+        "away_wp": 0.5635
       },
       "pick": {
         "team": "HOU",
         "side": "away",
-        "win_prob": 0.5673
+        "win_prob": 0.5635
       },
-      "model_edge_pct": 6.07,
+      "model_edge_pct": 6.56,
       "value_team": "HOU",
-      "value_edge_pct": 6.07,
+      "value_edge_pct": 6.56,
       "confidence_tier": "LEAN",
       "top_drivers": [
         {
@@ -977,30 +980,30 @@
       },
       "net_rest_days": -3,
       "market": {
-        "home_wp": 0.7241,
-        "away_wp": 0.2759,
+        "home_wp": 0.7261,
+        "away_wp": 0.2739,
         "home_spread": -6.5,
         "source": "odds_api",
         "method": "h2h",
         "books": 6,
-        "as_of": "2026-12-02T11:37:49Z"
+        "as_of": "2026-12-05T02:47:08Z"
       },
       "model": {
         "home_wp": 0.5728,
         "away_wp": 0.4272
       },
       "final": {
-        "home_wp": 0.688,
-        "away_wp": 0.312
+        "home_wp": 0.6895,
+        "away_wp": 0.3105
       },
       "pick": {
         "team": "SEA",
         "side": "home",
-        "win_prob": 0.688
+        "win_prob": 0.6895
       },
-      "model_edge_pct": -15.13,
+      "model_edge_pct": -15.33,
       "value_team": "DAL",
-      "value_edge_pct": 15.13,
+      "value_edge_pct": 15.33,
       "confidence_tier": "LEAN",
       "top_drivers": [
         {

@@ -1,0 +1,1229 @@
+{
+  "contract": "C",
+  "schema_version": "1.1.0",
+  "generated_at": "2026-12-05T02:47:09Z",
+  "season": 2026,
+  "week": 13,
+  "source": {
+    "contract": "B",
+    "schema_version": "1.3.0",
+    "generated_at": "2026-12-05T02:47:08Z"
+  },
+  "generator": {
+    "provider": "google-genai",
+    "model": "gemini-3.8-flash",
+    "mode": "llm",
+    "temperature": 0.4,
+    "max_attempts": 3
+  },
+  "summary": {
+    "n_games": 14,
+    "n_llm": 14,
+    "n_template": 0,
+    "tiers": {
+      "LOCK": 1,
+      "STAT MISMATCH": 2,
+      "LEAN": 10,
+      "COIN FLIP": 1
+    }
+  },
+  "newsletter_path": "reports/week_13_2026.md",
+  "model": {
+    "algorithm": "XGBClassifier + CalibratedClassifierCV(method=\"sigmoid\")",
+    "hyperparameters": {
+      "max_depth": 4,
+      "learning_rate": 0.03,
+      "n_estimators": 250,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8
+    },
+    "train_seasons": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "calibration_season": 2025,
+    "market_weight": 0.7613,
+    "market_weight_source": "optimized",
+    "weight_fit": {
+      "season": 2025,
+      "in_sample": true,
+      "note": "market weight fit on these games; model probabilities cross-fitted (odd/even weeks)",
+      "brier_model": 0.2206,
+      "brier_market": 0.2109,
+      "brier_final": 0.2099,
+      "n_games": 284
+    },
+    "input_defaults": {
+      "is_outdoor": 0.0,
+      "is_high_wind_outdoor": 0.0
+    },
+    "tier_thresholds": {
+      "lock_min_win_prob": 0.75,
+      "mismatch_min_pct": 8.0,
+      "mismatch_max_per_week": 2,
+      "lean_min_win_prob": 0.55
+    }
+  },
+  "tier_rules": {
+    "LOCK": "pick win probability >= 75% and the model also favours the pick",
+    "STAT MISMATCH": "the play-by-play model and the market differ by >= 8 percentage points on the pick, in either direction; at most 2 per week, largest gaps first (the rest take LEAN or COIN FLIP); a disagreement, not a betting edge",
+    "LEAN": "pick win probability >= 55%",
+    "COIN FLIP": "otherwise"
+  },
+  "games": [
+    {
+      "game_id": "2026_13_KC_LA",
+      "season": 2026,
+      "week": 13,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-04T01:15:00Z",
+      "status": "final",
+      "home_team": "LA",
+      "away_team": "KC",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": false,
+        "is_high_wind": false,
+        "is_divisional": false
+      },
+      "net_rest_days": 1,
+      "market": {
+        "home_wp": 0.5198,
+        "away_wp": 0.4802,
+        "home_spread": -1.5,
+        "source": "nflverse_close",
+        "method": "nflverse_moneyline",
+        "books": null,
+        "as_of": null
+      },
+      "model": {
+        "home_wp": 0.6403,
+        "away_wp": 0.3597
+      },
+      "final": {
+        "home_wp": 0.5486,
+        "away_wp": 0.4514
+      },
+      "pick": {
+        "team": "LA",
+        "side": "home",
+        "win_prob": 0.5486
+      },
+      "model_edge_pct": 12.05,
+      "value_team": "LA",
+      "value_edge_pct": 12.05,
+      "confidence_tier": "COIN FLIP",
+      "top_drivers": [
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": 0.0163,
+          "impact_logit": 0.1836,
+          "favors": "LA"
+        },
+        {
+          "feature": "home_off_pass_epa_pre",
+          "label": "Home offense EPA per dropback",
+          "value": 0.1449,
+          "impact_logit": 0.1149,
+          "favors": "LA"
+        },
+        {
+          "feature": "away_off_pass_epa_pre",
+          "label": "Away offense EPA per dropback",
+          "value": 0.1729,
+          "impact_logit": -0.1007,
+          "favors": "KC"
+        }
+      ],
+      "imputed_inputs": [],
+      "result": {
+        "home_score": 10,
+        "away_score": 17
+      },
+      "report": {
+        "headline": "Los Angeles Rams Hold Slight Edge over Kansas City Chiefs in a Near Coin Flip",
+        "the_pick_summary": "The model leans toward the Los Angeles Rams with a 54.8% final win probability, placing the game in the COIN FLIP confidence tier. The quantitative model is significantly more optimistic on the Rams at 64.0% than the betting market at 51.9%.",
+        "key_mismatch": "The top driver is a 1.6 percentage point early-down success rate gap favoring the Los Angeles Rams, highlighting their efficiency in keeping drives on schedule. However, the Kansas City Chiefs hold an advantage in passing efficiency, generating +0.173 expected points added per dropback compared to +0.145 for the Rams.",
+        "risk_factor": "With a 54.8% win probability, the outcome is nearly a toss-up and the market views the matchup as much tighter than the raw model does. Kansas City's edge in expected points added per dropback could easily swing the game in their direction."
+      },
+      "report_meta": {
+        "generator": "gemini-3.8-flash",
+        "attempts": 1,
+        "fallback_reason": null,
+        "validation_errors": []
+      }
+    },
+    {
+      "game_id": "2026_13_CIN_CLE",
+      "season": 2026,
+      "week": 13,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-06T18:00:00Z",
+      "status": "scheduled",
+      "home_team": "CLE",
+      "away_team": "CIN",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": true,
+        "is_high_wind": null,
+        "is_divisional": true
+      },
+      "net_rest_days": 0,
+      "market": {
+        "home_wp": 0.2502,
+        "away_wp": 0.7498,
+        "home_spread": 7.0,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-05T02:47:08Z"
+      },
+      "model": {
+        "home_wp": 0.2874,
+        "away_wp": 0.7126
+      },
+      "final": {
+        "home_wp": 0.2591,
+        "away_wp": 0.7409
+      },
+      "pick": {
+        "team": "CIN",
+        "side": "away",
+        "win_prob": 0.7409
+      },
+      "model_edge_pct": -3.72,
+      "value_team": "CLE",
+      "value_edge_pct": 3.72,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": -0.0809,
+          "impact_logit": -0.4265,
+          "favors": "CIN"
+        },
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": -0.2965,
+          "impact_logit": -0.3159,
+          "favors": "CIN"
+        },
+        {
+          "feature": "away_qb_cpoe_pre",
+          "label": "Away starting QB CPOE",
+          "value": 9.4122,
+          "impact_logit": -0.1065,
+          "favors": "CIN"
+        }
+      ],
+      "imputed_inputs": [
+        "is_high_wind_outdoor"
+      ],
+      "result": null,
+      "report": {
+        "headline": "Cincinnati Bengals favored on the road against the Cleveland Browns",
+        "the_pick_summary": "The Cincinnati Bengals are the pick in the LEAN tier with a 74.0% final win probability. The model gives Cincinnati a 71.2% chance to win, sitting slightly below the market consensus of 74.9%.",
+        "key_mismatch": "Cincinnati is favored by an early-down success rate gap of 8.1 percentage points, keeping their offense on schedule far more effectively. The Bengals also hold a net passing advantage of 0.296 EPA per play, measuring how much each play adds to expected points, along with a +9.4 percentage point CPOE from their starting quarterback.",
+        "risk_factor": "The wind forecast is currently unknown before kickoff, which could alter passing conditions in this outdoor divisional matchup."
+      },
+      "report_meta": {
+        "generator": "gemini-3.8-flash",
+        "attempts": 1,
+        "fallback_reason": null,
+        "validation_errors": []
+      }
+    },
+    {
+      "game_id": "2026_13_DET_ATL",
+      "season": 2026,
+      "week": 13,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-06T18:00:00Z",
+      "status": "scheduled",
+      "home_team": "ATL",
+      "away_team": "DET",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": null,
+        "is_high_wind": null,
+        "is_divisional": false
+      },
+      "net_rest_days": -3,
+      "market": {
+        "home_wp": 0.2687,
+        "away_wp": 0.7313,
+        "home_spread": 6.5,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-05T02:47:08Z"
+      },
+      "model": {
+        "home_wp": 0.3374,
+        "away_wp": 0.6626
+      },
+      "final": {
+        "home_wp": 0.2851,
+        "away_wp": 0.7149
+      },
+      "pick": {
+        "team": "DET",
+        "side": "away",
+        "win_prob": 0.7149
+      },
+      "model_edge_pct": -6.87,
+      "value_team": "ATL",
+      "value_edge_pct": 6.87,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": -0.3377,
+          "impact_logit": -0.4007,
+          "favors": "DET"
+        },
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": -0.0861,
+          "impact_logit": -0.3481,
+          "favors": "DET"
+        },
+        {
+          "feature": "home_qb_cpoe_pre",
+          "label": "Home starting QB CPOE",
+          "value": -6.7406,
+          "impact_logit": -0.1102,
+          "favors": "DET"
+        }
+      ],
+      "imputed_inputs": [
+        "is_outdoor",
+        "is_high_wind_outdoor"
+      ],
+      "result": null,
+      "report": {
+        "headline": "Detroit Lions favored on the road against Atlanta Falcons",
+        "the_pick_summary": "The pick is the Detroit Lions with a 71.4% final win probability in the LEAN confidence tier. While the consensus market gives Detroit a 73.1% win probability, the model is slightly more conservative at 66.2%.",
+        "key_mismatch": "The Lions hold a strong net passing edge of 0.338 expected points added (EPA) per play and an 8.6 percentage point lead in early-down success rate, the share of plays keeping the offense on schedule.",
+        "risk_factor": "The model gives Detroit a lower win probability than the betting market by 6.87 percentage points, while venue factors like wind and whether the retractable roof is open remain unknown before kickoff."
+      },
+      "report_meta": {
+        "generator": "gemini-3.8-flash",
+        "attempts": 1,
+        "fallback_reason": null,
+        "validation_errors": []
+      }
+    },
+    {
+      "game_id": "2026_13_GB_NO",
+      "season": 2026,
+      "week": 13,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-06T18:00:00Z",
+      "status": "scheduled",
+      "home_team": "NO",
+      "away_team": "GB",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": false,
+        "is_high_wind": false,
+        "is_divisional": false
+      },
+      "net_rest_days": -4,
+      "market": {
+        "home_wp": 0.2956,
+        "away_wp": 0.7044,
+        "home_spread": 6.0,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-05T02:47:08Z"
+      },
+      "model": {
+        "home_wp": 0.3618,
+        "away_wp": 0.6382
+      },
+      "final": {
+        "home_wp": 0.3114,
+        "away_wp": 0.6886
+      },
+      "pick": {
+        "team": "GB",
+        "side": "away",
+        "win_prob": 0.6886
+      },
+      "model_edge_pct": -6.62,
+      "value_team": "NO",
+      "value_edge_pct": 6.62,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": -0.2398,
+          "impact_logit": -0.3703,
+          "favors": "GB"
+        },
+        {
+          "feature": "away_off_early_down_sr_pre",
+          "label": "Away early-down success rate",
+          "value": 0.4254,
+          "impact_logit": 0.1265,
+          "favors": "NO"
+        },
+        {
+          "feature": "away_off_pass_epa_pre",
+          "label": "Away offense EPA per dropback",
+          "value": 0.0971,
+          "impact_logit": -0.1254,
+          "favors": "GB"
+        }
+      ],
+      "imputed_inputs": [],
+      "result": null,
+      "report": {
+        "headline": "Packers Hold Passing Edge Over Saints in New Orleans",
+        "the_pick_summary": "The Green Bay Packers are the pick with a 68.8% final win probability, landing in the LEAN confidence tier. The model gives the Packers a 63.8% chance to win, which is lower than the consensus betting market at 70.4%.",
+        "key_mismatch": "The top statistical driver is a net passing mismatch of 0.240 expected points added (EPA) per play favoring the Green Bay Packers, aided by +0.097 EPA per dropback. However, the Green Bay Packers early-down success rate of 42.5% in staying on schedule favors the New Orleans Saints.",
+        "risk_factor": "This pick could falter because the model is more conservative than the market by 6.62 percentage points, and the New Orleans Saints hold an advantage against Green Bay on early downs."
+      },
+      "report_meta": {
+        "generator": "gemini-3.8-flash",
+        "attempts": 1,
+        "fallback_reason": null,
+        "validation_errors": []
+      }
+    },
+    {
+      "game_id": "2026_13_JAX_CHI",
+      "season": 2026,
+      "week": 13,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-06T18:00:00Z",
+      "status": "scheduled",
+      "home_team": "CHI",
+      "away_team": "JAX",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": true,
+        "is_high_wind": null,
+        "is_divisional": false
+      },
+      "net_rest_days": 3,
+      "market": {
+        "home_wp": 0.5952,
+        "away_wp": 0.4048,
+        "home_spread": -3.0,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-05T02:47:08Z"
+      },
+      "model": {
+        "home_wp": 0.4318,
+        "away_wp": 0.5682
+      },
+      "final": {
+        "home_wp": 0.5562,
+        "away_wp": 0.4438
+      },
+      "pick": {
+        "team": "CHI",
+        "side": "home",
+        "win_prob": 0.5562
+      },
+      "model_edge_pct": -16.34,
+      "value_team": "JAX",
+      "value_edge_pct": 16.34,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": -0.0618,
+          "impact_logit": -0.2723,
+          "favors": "JAX"
+        },
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": -0.0166,
+          "impact_logit": -0.1219,
+          "favors": "JAX"
+        },
+        {
+          "feature": "away_off_early_down_sr_pre",
+          "label": "Away early-down success rate",
+          "value": 0.4817,
+          "impact_logit": -0.0977,
+          "favors": "JAX"
+        }
+      ],
+      "imputed_inputs": [
+        "is_high_wind_outdoor"
+      ],
+      "result": null,
+      "report": {
+        "headline": "Chicago Bears Draw Lean Rating Over Jacksonville Jaguars at Home",
+        "the_pick_summary": "The Chicago Bears are the pick with a 55.6% final win probability, placing this game in the LEAN tier. The pick leans heavily on the market's 59.5% win probability, whereas the underlying model is much lower on Chicago at 43.1%.",
+        "key_mismatch": "The key statistical drivers favor the Jacksonville Jaguars, led by a net passing advantage of 0.062 expected points added per play. Jacksonville also holds an edge in early-down success rate, keeping the offense on schedule 48.2% of the time, which is 1.7 percentage points higher than Chicago.",
+        "risk_factor": "The pick faces significant risk because the model strongly disagrees with the market, favoring the Jacksonville Jaguars with a 56.9% model win probability. In addition, the outdoor wind forecast remains an unknown factor prior to kickoff."
+      },
+      "report_meta": {
+        "generator": "gemini-3.8-flash",
+        "attempts": 1,
+        "fallback_reason": null,
+        "validation_errors": []
+      }
+    },
+    {
+      "game_id": "2026_13_LAC_TB",
+      "season": 2026,
+      "week": 13,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-06T18:00:00Z",
+      "status": "scheduled",
+      "home_team": "TB",
+      "away_team": "LAC",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": true,
+        "is_high_wind": null,
+        "is_divisional": false
+      },
+      "net_rest_days": -1,
+      "market": {
+        "home_wp": 0.7191,
+        "away_wp": 0.2809,
+        "home_spread": -6.0,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-05T02:47:08Z"
+      },
+      "model": {
+        "home_wp": 0.5278,
+        "away_wp": 0.4722
+      },
+      "final": {
+        "home_wp": 0.6734,
+        "away_wp": 0.3266
+      },
+      "pick": {
+        "team": "TB",
+        "side": "home",
+        "win_prob": 0.6734
+      },
+      "model_edge_pct": -19.13,
+      "value_team": "LAC",
+      "value_edge_pct": 19.13,
+      "confidence_tier": "STAT MISMATCH",
+      "top_drivers": [
+        {
+          "feature": "home_off_pass_epa_pre",
+          "label": "Home offense EPA per dropback",
+          "value": -0.1403,
+          "impact_logit": -0.4348,
+          "favors": "LAC"
+        },
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": 0.2246,
+          "impact_logit": 0.4263,
+          "favors": "TB"
+        },
+        {
+          "feature": "net_rush_epa_mismatch",
+          "label": "Net rushing EPA mismatch",
+          "value": 0.2214,
+          "impact_logit": 0.1782,
+          "favors": "TB"
+        }
+      ],
+      "imputed_inputs": [
+        "is_high_wind_outdoor"
+      ],
+      "result": null,
+      "report": {
+        "headline": "Tampa Bay Buccaneers Backed Over Los Angeles Chargers in Stat Mismatch Game",
+        "the_pick_summary": "The Tampa Bay Buccaneers are the pick with a 67.3% final win probability in the STAT MISMATCH tier. A wide disagreement exists between the numbers and the betting market, as the model gives Tampa Bay a 52.7% chance to win compared to the market's 71.9%.",
+        "key_mismatch": "The Tampa Bay Buccaneers are boosted by a net passing mismatch adding 0.225 expected points per play and a net rushing mismatch adding 0.221 expected points per play. However, Tampa Bay's offense EPA per dropback sits at -0.140 expected points added per play, which strongly favors the Los Angeles Chargers.",
+        "risk_factor": "The primary risk stems from the sharp disagreement between the model and the betting market, compounded by the Los Angeles Chargers having 1 more days of rest and an unknown kickoff wind forecast."
+      },
+      "report_meta": {
+        "generator": "gemini-3.8-flash",
+        "attempts": 1,
+        "fallback_reason": null,
+        "validation_errors": []
+      }
+    },
+    {
+      "game_id": "2026_13_SF_NYG",
+      "season": 2026,
+      "week": 13,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-06T18:00:00Z",
+      "status": "scheduled",
+      "home_team": "NYG",
+      "away_team": "SF",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": true,
+        "is_high_wind": null,
+        "is_divisional": false
+      },
+      "net_rest_days": 0,
+      "market": {
+        "home_wp": 0.2809,
+        "away_wp": 0.7191,
+        "home_spread": 6.5,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-05T02:47:08Z"
+      },
+      "model": {
+        "home_wp": 0.2842,
+        "away_wp": 0.7158
+      },
+      "final": {
+        "home_wp": 0.2817,
+        "away_wp": 0.7183
+      },
+      "pick": {
+        "team": "SF",
+        "side": "away",
+        "win_prob": 0.7183
+      },
+      "model_edge_pct": -0.33,
+      "value_team": "NYG",
+      "value_edge_pct": 0.33,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": -0.089,
+          "impact_logit": -0.4493,
+          "favors": "SF"
+        },
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": -0.3197,
+          "impact_logit": -0.3394,
+          "favors": "SF"
+        },
+        {
+          "feature": "away_off_early_down_sr_pre",
+          "label": "Away early-down success rate",
+          "value": 0.5141,
+          "impact_logit": -0.0885,
+          "favors": "SF"
+        }
+      ],
+      "imputed_inputs": [
+        "is_high_wind_outdoor"
+      ],
+      "result": null,
+      "report": {
+        "headline": "San Francisco 49ers Favored on the Road Against New York Giants",
+        "the_pick_summary": "The San Francisco 49ers are the pick with a 71.8% final win probability, placing this game in the LEAN confidence tier. The quantitative model gives the 49ers a 71.5% chance to win, aligning closely with the market expectation of 71.9%.",
+        "key_mismatch": "The San Francisco 49ers are heavily favored by an 8.9 percentage point advantage in early-down success rate, which reflects the share of plays keeping the offense on schedule. The 49ers also hold an edge in net passing EPA, adding 0.320 expected points per play relative to the New York Giants.",
+        "risk_factor": "A key unknown before kickoff is the wind forecast, which could introduce unpredictable outdoor weather conditions and impact execution."
+      },
+      "report_meta": {
+        "generator": "gemini-3.8-flash",
+        "attempts": 1,
+        "fallback_reason": null,
+        "validation_errors": []
+      }
+    },
+    {
+      "game_id": "2026_13_WAS_TEN",
+      "season": 2026,
+      "week": 13,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-06T18:00:00Z",
+      "status": "scheduled",
+      "home_team": "TEN",
+      "away_team": "WAS",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": true,
+        "is_high_wind": null,
+        "is_divisional": false
+      },
+      "net_rest_days": 0,
+      "market": {
+        "home_wp": 0.3572,
+        "away_wp": 0.6428,
+        "home_spread": 3.5,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-05T02:47:08Z"
+      },
+      "model": {
+        "home_wp": 0.3816,
+        "away_wp": 0.6184
+      },
+      "final": {
+        "home_wp": 0.363,
+        "away_wp": 0.637
+      },
+      "pick": {
+        "team": "WAS",
+        "side": "away",
+        "win_prob": 0.637
+      },
+      "model_edge_pct": -2.44,
+      "value_team": "TEN",
+      "value_edge_pct": 2.44,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "home_def_pass_epa_pre",
+          "label": "Home pass defense EPA allowed",
+          "value": 0.3314,
+          "impact_logit": -0.4991,
+          "favors": "WAS"
+        },
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": -0.3591,
+          "impact_logit": -0.359,
+          "favors": "WAS"
+        },
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": 0.035,
+          "impact_logit": 0.1897,
+          "favors": "TEN"
+        }
+      ],
+      "imputed_inputs": [
+        "is_high_wind_outdoor"
+      ],
+      "result": null,
+      "report": {
+        "headline": "Commanders Hold Passing Edge Over Titans in Road Matchup",
+        "the_pick_summary": "The Washington Commanders are the pick with a 63.7% final win probability, placing them in the LEAN confidence tier. The model is slightly more conservative on Washington than the betting market, projecting a 61.8% win probability compared to the market consensus of 64.2%.",
+        "key_mismatch": "The key driver is a major passing advantage favoring the Washington Commanders, as the Tennessee Titans pass defense allows +0.331 EPA per dropback, which measures how much each play adds to expected points. Overall, Washington holds a net passing edge of 0.359 EPA per play.",
+        "risk_factor": "Tennessee holds a 3.5 percentage point advantage in early-down success rate, meaning they are more consistent at keeping their offense on schedule. Additionally, the wind conditions at kickoff remain an unknown factor."
+      },
+      "report_meta": {
+        "generator": "gemini-3.8-flash",
+        "attempts": 1,
+        "fallback_reason": null,
+        "validation_errors": []
+      }
+    },
+    {
+      "game_id": "2026_13_MIA_DEN",
+      "season": 2026,
+      "week": 13,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-06T21:05:00Z",
+      "status": "scheduled",
+      "home_team": "DEN",
+      "away_team": "MIA",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": true,
+        "is_high_wind": null,
+        "is_divisional": false
+      },
+      "net_rest_days": 2,
+      "market": {
+        "home_wp": 0.9087,
+        "away_wp": 0.0913,
+        "home_spread": -17.0,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-05T02:47:08Z"
+      },
+      "model": {
+        "home_wp": 0.63,
+        "away_wp": 0.37
+      },
+      "final": {
+        "home_wp": 0.8422,
+        "away_wp": 0.1578
+      },
+      "pick": {
+        "team": "DEN",
+        "side": "home",
+        "win_prob": 0.8422
+      },
+      "model_edge_pct": -27.87,
+      "value_team": "MIA",
+      "value_edge_pct": 27.87,
+      "confidence_tier": "LOCK",
+      "top_drivers": [
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": 0.2146,
+          "impact_logit": 0.4707,
+          "favors": "DEN"
+        },
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": 0.0558,
+          "impact_logit": 0.2786,
+          "favors": "DEN"
+        },
+        {
+          "feature": "diff_qb_cpoe",
+          "label": "QB CPOE edge",
+          "value": 7.2222,
+          "impact_logit": -0.1291,
+          "favors": "MIA"
+        }
+      ],
+      "imputed_inputs": [
+        "is_high_wind_outdoor"
+      ],
+      "result": null,
+      "report": {
+        "headline": "Denver Broncos Favored Over Miami Dolphins as Heavy Home Locks",
+        "the_pick_summary": "The Denver Broncos are the pick with an 84.2% final win probability, placing them in the LOCK tier. While the betting market gives Denver a dominant 90.8% win probability, the model is notably more conservative at 63.0%.",
+        "key_mismatch": "The Denver Broncos hold a strong edge in net passing EPA, adding 0.215 expected points per play over Miami. Denver also holds a 5.6 percentage point advantage in early-down success rate, which tracks the share of plays that keep an offense on schedule.",
+        "risk_factor": "The numbers and the betting line disagree by 27.87 percentage points, with the model projecting a much closer contest than the market's 17.0-point spread indicates, while the wind forecast also remains unknown before kickoff."
+      },
+      "report_meta": {
+        "generator": "gemini-3.8-flash",
+        "attempts": 1,
+        "fallback_reason": null,
+        "validation_errors": []
+      }
+    },
+    {
+      "game_id": "2026_13_PHI_ARI",
+      "season": 2026,
+      "week": 13,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-06T21:05:00Z",
+      "status": "scheduled",
+      "home_team": "ARI",
+      "away_team": "PHI",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": null,
+        "is_high_wind": null,
+        "is_divisional": false
+      },
+      "net_rest_days": -3,
+      "market": {
+        "home_wp": 0.3562,
+        "away_wp": 0.6438,
+        "home_spread": 3.75,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-05T02:47:08Z"
+      },
+      "model": {
+        "home_wp": 0.4163,
+        "away_wp": 0.5837
+      },
+      "final": {
+        "home_wp": 0.3705,
+        "away_wp": 0.6295
+      },
+      "pick": {
+        "team": "PHI",
+        "side": "away",
+        "win_prob": 0.6295
+      },
+      "model_edge_pct": -6.01,
+      "value_team": "ARI",
+      "value_edge_pct": 6.01,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": -0.3526,
+          "impact_logit": -0.3513,
+          "favors": "PHI"
+        },
+        {
+          "feature": "home_def_pass_epa_pre",
+          "label": "Home pass defense EPA allowed",
+          "value": 0.2696,
+          "impact_logit": -0.2529,
+          "favors": "PHI"
+        },
+        {
+          "feature": "home_off_rush_epa_pre",
+          "label": "Home offense EPA per rush",
+          "value": -0.1121,
+          "impact_logit": 0.1184,
+          "favors": "ARI"
+        }
+      ],
+      "imputed_inputs": [
+        "is_outdoor",
+        "is_high_wind_outdoor"
+      ],
+      "result": null,
+      "report": {
+        "headline": "Philadelphia Eagles Lean Over Arizona Cardinals Powered by Passing Efficiency",
+        "the_pick_summary": "The Philadelphia Eagles are the pick in the LEAN tier with a 62.9% final win probability. While the betting market implies a 64.3% chance to win, the quantitative model is somewhat more conservative at 58.3%.",
+        "key_mismatch": "The top statistical driver is a net passing mismatch of 0.353 EPA per play favoring the Philadelphia Eagles, where EPA per play measures how much each play adds to expected points. This matchup is further driven by the Arizona Cardinals pass defense allowing +0.270 EPA per play on dropbacks.",
+        "risk_factor": "A notable risk is the 6.01 percentage point gap where the model is more skeptical of the Eagles than the market, along with unknown kickoff conditions regarding the retractable roof status and wind forecast."
+      },
+      "report_meta": {
+        "generator": "gemini-3.8-flash",
+        "attempts": 1,
+        "fallback_reason": null,
+        "validation_errors": []
+      }
+    },
+    {
+      "game_id": "2026_13_BUF_NE",
+      "season": 2026,
+      "week": 13,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-06T21:25:00Z",
+      "status": "scheduled",
+      "home_team": "NE",
+      "away_team": "BUF",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": true,
+        "is_high_wind": null,
+        "is_divisional": true
+      },
+      "net_rest_days": -3,
+      "market": {
+        "home_wp": 0.2025,
+        "away_wp": 0.7975,
+        "home_spread": 9.0,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-05T02:47:08Z"
+      },
+      "model": {
+        "home_wp": 0.6763,
+        "away_wp": 0.3237
+      },
+      "final": {
+        "home_wp": 0.3156,
+        "away_wp": 0.6844
+      },
+      "pick": {
+        "team": "BUF",
+        "side": "away",
+        "win_prob": 0.6844
+      },
+      "model_edge_pct": -47.38,
+      "value_team": "NE",
+      "value_edge_pct": 47.38,
+      "confidence_tier": "STAT MISMATCH",
+      "top_drivers": [
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": 0.0408,
+          "impact_logit": 0.2774,
+          "favors": "NE"
+        },
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": -0.19,
+          "impact_logit": -0.2241,
+          "favors": "BUF"
+        },
+        {
+          "feature": "away_qb_cpoe_pre",
+          "label": "Away starting QB CPOE",
+          "value": -4.1321,
+          "impact_logit": 0.1426,
+          "favors": "NE"
+        }
+      ],
+      "imputed_inputs": [
+        "is_high_wind_outdoor"
+      ],
+      "result": null,
+      "report": {
+        "headline": "Buffalo Bills favored at New England Patriots amid wide model and market split",
+        "the_pick_summary": "The Buffalo Bills are the pick with a 68.4% final win probability in the STAT MISMATCH tier. A major divide exists between the numbers and the line, as the market gives Buffalo a 79.7% chance to win while the play-by-play model sits at just 32.3%.",
+        "key_mismatch": "The Buffalo Bills hold an advantage in net passing efficiency of 0.190 EPA per play, measuring expected points added on pass plays. Conversely, the New England Patriots hold a 4.1 percentage point edge in early-down success rate, which reflects their ability to stay on schedule.",
+        "risk_factor": "A massive disagreement between the model and the betting market introduces volatility, while an unknown wind forecast at kickoff presents an additional outdoor variable."
+      },
+      "report_meta": {
+        "generator": "gemini-3.8-flash",
+        "attempts": 1,
+        "fallback_reason": null,
+        "validation_errors": []
+      }
+    },
+    {
+      "game_id": "2026_13_CAR_MIN",
+      "season": 2026,
+      "week": 13,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-06T21:25:00Z",
+      "status": "scheduled",
+      "home_team": "MIN",
+      "away_team": "CAR",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": false,
+        "is_high_wind": false,
+        "is_divisional": false
+      },
+      "net_rest_days": 1,
+      "market": {
+        "home_wp": 0.7371,
+        "away_wp": 0.2629,
+        "home_spread": -7.0,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-05T02:47:08Z"
+      },
+      "model": {
+        "home_wp": 0.6619,
+        "away_wp": 0.3381
+      },
+      "final": {
+        "home_wp": 0.7192,
+        "away_wp": 0.2808
+      },
+      "pick": {
+        "team": "MIN",
+        "side": "home",
+        "win_prob": 0.7192
+      },
+      "model_edge_pct": -7.52,
+      "value_team": "CAR",
+      "value_edge_pct": 7.52,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "home_off_pass_epa_pre",
+          "label": "Home offense EPA per dropback",
+          "value": -0.1154,
+          "impact_logit": -0.1479,
+          "favors": "CAR"
+        },
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": 0.0198,
+          "impact_logit": 0.1429,
+          "favors": "MIN"
+        },
+        {
+          "feature": "away_def_rush_epa_pre",
+          "label": "Away run defense EPA allowed",
+          "value": 0.0234,
+          "impact_logit": 0.1281,
+          "favors": "MIN"
+        }
+      ],
+      "imputed_inputs": [],
+      "result": null,
+      "report": {
+        "headline": "Minnesota Vikings favored at home against the visiting Carolina Panthers",
+        "the_pick_summary": "The Minnesota Vikings are the pick with a 71.9% final win probability in the LEAN confidence tier. The quantitative model gives the Vikings a 66.1% chance to win, which is lower than the betting market's 73.7% implied win probability.",
+        "key_mismatch": "Minnesota holds an advantage in early-down success rate by 2.0 percentage points, keeping plays on schedule. Additionally, the Carolina Panthers allow +0.023 EPA per rush on defense, which measures expected points added and works in Minnesota's favor.",
+        "risk_factor": "The model is lower on the Vikings than the betting market by 7.52 percentage points, driven in part by Minnesota's passing offense generating -0.115 EPA per dropback, which favors the Panthers."
+      },
+      "report_meta": {
+        "generator": "gemini-3.8-flash",
+        "attempts": 1,
+        "fallback_reason": null,
+        "validation_errors": []
+      }
+    },
+    {
+      "game_id": "2026_13_HOU_PIT",
+      "season": 2026,
+      "week": 13,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-07T01:20:00Z",
+      "status": "scheduled",
+      "home_team": "PIT",
+      "away_team": "HOU",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": true,
+        "is_high_wind": null,
+        "is_divisional": false
+      },
+      "net_rest_days": 2,
+      "market": {
+        "home_wp": 0.4521,
+        "away_wp": 0.5479,
+        "home_spread": 2.0,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-05T02:47:08Z"
+      },
+      "model": {
+        "home_wp": 0.3865,
+        "away_wp": 0.6135
+      },
+      "final": {
+        "home_wp": 0.4365,
+        "away_wp": 0.5635
+      },
+      "pick": {
+        "team": "HOU",
+        "side": "away",
+        "win_prob": 0.5635
+      },
+      "model_edge_pct": 6.56,
+      "value_team": "HOU",
+      "value_edge_pct": 6.56,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": -0.0821,
+          "impact_logit": -0.3466,
+          "favors": "HOU"
+        },
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": -0.1427,
+          "impact_logit": -0.2547,
+          "favors": "HOU"
+        },
+        {
+          "feature": "home_off_early_down_sr_pre",
+          "label": "Home early-down success rate",
+          "value": 0.354,
+          "impact_logit": -0.0841,
+          "favors": "HOU"
+        }
+      ],
+      "imputed_inputs": [
+        "is_high_wind_outdoor"
+      ],
+      "result": null,
+      "report": {
+        "headline": "Model Leans Toward Houston Texans Over Pittsburgh Steelers",
+        "the_pick_summary": "The model gives the Houston Texans a 56.3% final win probability, landing them in the LEAN tier. Both the model at 61.3% and the market at 54.7% favor Houston, though the quantitative model is more bullish than consensus.",
+        "key_mismatch": "Houston holds key advantages, including an 8.2 percentage point edge in early-down success rate-the share of plays that keep an offense on schedule. The Texans also enjoy a net passing mismatch of 0.143 EPA per play, which measures expected points added on each snap.",
+        "risk_factor": "The Pittsburgh Steelers enter with a rest advantage of two extra days. Additionally, outdoor wind conditions remain unknown before kickoff, which could impact passing efficiency."
+      },
+      "report_meta": {
+        "generator": "gemini-3.8-flash",
+        "attempts": 1,
+        "fallback_reason": null,
+        "validation_errors": []
+      }
+    },
+    {
+      "game_id": "2026_13_DAL_SEA",
+      "season": 2026,
+      "week": 13,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-08T01:15:00Z",
+      "status": "scheduled",
+      "home_team": "SEA",
+      "away_team": "DAL",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": true,
+        "is_high_wind": null,
+        "is_divisional": false
+      },
+      "net_rest_days": -3,
+      "market": {
+        "home_wp": 0.7261,
+        "away_wp": 0.2739,
+        "home_spread": -6.5,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-05T02:47:08Z"
+      },
+      "model": {
+        "home_wp": 0.5728,
+        "away_wp": 0.4272
+      },
+      "final": {
+        "home_wp": 0.6895,
+        "away_wp": 0.3105
+      },
+      "pick": {
+        "team": "SEA",
+        "side": "home",
+        "win_prob": 0.6895
+      },
+      "model_edge_pct": -15.33,
+      "value_team": "DAL",
+      "value_edge_pct": 15.33,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": -0.0626,
+          "impact_logit": -0.3232,
+          "favors": "DAL"
+        },
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": 0.1953,
+          "impact_logit": 0.2995,
+          "favors": "SEA"
+        },
+        {
+          "feature": "away_off_early_down_sr_pre",
+          "label": "Away early-down success rate",
+          "value": 0.5018,
+          "impact_logit": -0.1568,
+          "favors": "DAL"
+        }
+      ],
+      "imputed_inputs": [
+        "is_high_wind_outdoor"
+      ],
+      "result": null,
+      "report": {
+        "headline": "Seattle Seahawks hold home edge over Dallas Cowboys in LEAN projection",
+        "the_pick_summary": "The Seattle Seahawks are the pick with a 68.9% final win probability in the LEAN tier. While the betting market gives Seattle a 72.6% win probability, the model is more cautious at 57.2%.",
+        "key_mismatch": "Seattle benefits from a net passing EPA advantage of 0.195 expected points added per play. However, the Dallas Cowboys lead the early-down success rate gap by 6.3 percentage points, keeping their offense on schedule with a 50.2% rate.",
+        "risk_factor": "The play-by-play model is 15.33 percentage points lower on Seattle than the market, and the Dallas Cowboys hold an advantage with 3 more days of rest."
+      },
+      "report_meta": {
+        "generator": "gemini-3.8-flash",
+        "attempts": 1,
+        "fallback_reason": null,
+        "validation_errors": []
+      }
+    }
+  ]
+}
