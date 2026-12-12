@@ -1,8 +1,8 @@
 {
   "record": "run",
   "schema_version": "1.0.0",
-  "started_at": "2026-12-08T23:56:20Z",
-  "finished_at": "2026-12-09T00:03:36Z",
+  "started_at": "2026-12-12T10:53:41Z",
+  "finished_at": "2026-12-12T10:57:41Z",
   "options": {
     "season": null,
     "week": null,
@@ -22,31 +22,31 @@
     {
       "name": "ingest",
       "status": "ok",
-      "seconds": 0.49,
+      "seconds": 0.09,
       "detail": "schedules + pbp 2016-2026"
     },
     {
       "name": "features",
       "status": "ok",
-      "seconds": 0.16,
-      "detail": "3,033 games (79 without a result)"
+      "seconds": 0.22,
+      "detail": "3,033 games (78 without a result)"
     },
     {
       "name": "backtest",
       "status": "ok",
-      "seconds": 3.5,
-      "detail": "pooled Brier model 0.2312 | market 0.2108 | final 0.2110"
+      "seconds": 3.87,
+      "detail": "pooled Brier model 0.2310 | market 0.2108 | final 0.2110"
     },
     {
       "name": "model",
       "status": "ok",
-      "seconds": 0.65,
-      "detail": "15 games | market 15 odds_api | tiers 2 LOCK, 2 STAT MISMATCH, 10 LEAN, 1 COIN FLIP"
+      "seconds": 0.59,
+      "detail": "15 games | market 14 odds_api, 1 nflverse_close | tiers 3 LOCK, 2 STAT MISMATCH, 8 LEAN, 2 COIN FLIP"
     },
     {
       "name": "report",
       "status": "ok",
-      "seconds": 430.8,
+      "seconds": 235.28,
       "detail": "15 gemini-3.8-flash / 0 template"
     }
   ],
