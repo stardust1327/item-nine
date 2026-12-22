@@ -1,0 +1,1173 @@
+{
+  "contract": "B",
+  "schema_version": "1.3.0",
+  "generated_at": "2026-12-22T19:50:32Z",
+  "season": 2026,
+  "week": 16,
+  "model": {
+    "algorithm": "XGBClassifier + CalibratedClassifierCV(method=\"sigmoid\")",
+    "hyperparameters": {
+      "max_depth": 4,
+      "learning_rate": 0.03,
+      "n_estimators": 250,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8
+    },
+    "train_seasons": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "calibration_season": 2025,
+    "market_weight": 0.7285,
+    "market_weight_source": "optimized",
+    "weight_fit": {
+      "season": 2025,
+      "in_sample": true,
+      "note": "market weight fit on these games; model probabilities cross-fitted (odd/even weeks)",
+      "brier_model": 0.2194,
+      "brier_market": 0.2109,
+      "brier_final": 0.2095,
+      "n_games": 284
+    },
+    "input_defaults": {
+      "is_outdoor": 0.0,
+      "is_high_wind_outdoor": 0.0
+    },
+    "tier_thresholds": {
+      "lock_min_win_prob": 0.75,
+      "mismatch_min_pct": 8.0,
+      "mismatch_max_per_week": 2,
+      "lean_min_win_prob": 0.55
+    }
+  },
+  "tier_rules": {
+    "LOCK": "pick win probability >= 75% and the model also favours the pick",
+    "STAT MISMATCH": "the play-by-play model and the market differ by >= 8 percentage points on the pick, in either direction; at most 2 per week, largest gaps first (the rest take LEAN or COIN FLIP); a disagreement, not a betting edge",
+    "LEAN": "pick win probability >= 55%",
+    "COIN FLIP": "otherwise"
+  },
+  "games": [
+    {
+      "game_id": "2026_16_HOU_PHI",
+      "season": 2026,
+      "week": 16,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-25T01:15:00Z",
+      "status": "scheduled",
+      "home_team": "PHI",
+      "away_team": "HOU",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": true,
+        "is_high_wind": null,
+        "is_divisional": false
+      },
+      "net_rest_days": 1,
+      "market": {
+        "home_wp": 0.2498,
+        "away_wp": 0.7502,
+        "home_spread": 7.0,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-22T19:50:32Z"
+      },
+      "model": {
+        "home_wp": 0.3541,
+        "away_wp": 0.6459
+      },
+      "final": {
+        "home_wp": 0.2781,
+        "away_wp": 0.7219
+      },
+      "pick": {
+        "team": "HOU",
+        "side": "away",
+        "win_prob": 0.7219
+      },
+      "model_edge_pct": -10.43,
+      "value_team": "PHI",
+      "value_edge_pct": 10.43,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": -0.3135,
+          "impact_logit": -0.3637,
+          "favors": "HOU"
+        },
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": -0.0131,
+          "impact_logit": -0.1635,
+          "favors": "HOU"
+        },
+        {
+          "feature": "away_def_pass_epa_pre",
+          "label": "Away pass defense EPA allowed",
+          "value": -0.0594,
+          "impact_logit": -0.1359,
+          "favors": "HOU"
+        }
+      ],
+      "imputed_inputs": [
+        "is_high_wind_outdoor"
+      ],
+      "result": null
+    },
+    {
+      "game_id": "2026_16_GB_CHI",
+      "season": 2026,
+      "week": 16,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-25T18:00:00Z",
+      "status": "scheduled",
+      "home_team": "CHI",
+      "away_team": "GB",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": true,
+        "is_high_wind": null,
+        "is_divisional": true
+      },
+      "net_rest_days": 1,
+      "market": {
+        "home_wp": 0.6386,
+        "away_wp": 0.3614,
+        "home_spread": -3.5,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-22T19:50:32Z"
+      },
+      "model": {
+        "home_wp": 0.4182,
+        "away_wp": 0.5818
+      },
+      "final": {
+        "home_wp": 0.5787,
+        "away_wp": 0.4213
+      },
+      "pick": {
+        "team": "CHI",
+        "side": "home",
+        "win_prob": 0.5787
+      },
+      "model_edge_pct": -22.04,
+      "value_team": "GB",
+      "value_edge_pct": 22.04,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": -0.0081,
+          "impact_logit": -0.191,
+          "favors": "GB"
+        },
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": -0.0335,
+          "impact_logit": -0.1349,
+          "favors": "GB"
+        },
+        {
+          "feature": "away_off_pass_epa_pre",
+          "label": "Away offense EPA per dropback",
+          "value": 0.1896,
+          "impact_logit": -0.0935,
+          "favors": "GB"
+        }
+      ],
+      "imputed_inputs": [
+        "is_high_wind_outdoor"
+      ],
+      "result": null
+    },
+    {
+      "game_id": "2026_16_BUF_DEN",
+      "season": 2026,
+      "week": 16,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-25T21:30:00Z",
+      "status": "scheduled",
+      "home_team": "DEN",
+      "away_team": "BUF",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": true,
+        "is_high_wind": null,
+        "is_divisional": false
+      },
+      "net_rest_days": -1,
+      "market": {
+        "home_wp": 0.3896,
+        "away_wp": 0.6104,
+        "home_spread": 3.0,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-22T19:50:32Z"
+      },
+      "model": {
+        "home_wp": 0.471,
+        "away_wp": 0.529
+      },
+      "final": {
+        "home_wp": 0.4117,
+        "away_wp": 0.5883
+      },
+      "pick": {
+        "team": "BUF",
+        "side": "away",
+        "win_prob": 0.5883
+      },
+      "model_edge_pct": -8.14,
+      "value_team": "DEN",
+      "value_edge_pct": 8.14,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": -0.0455,
+          "impact_logit": -0.2448,
+          "favors": "BUF"
+        },
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": -0.0141,
+          "impact_logit": -0.1524,
+          "favors": "BUF"
+        },
+        {
+          "feature": "away_def_rush_epa_pre",
+          "label": "Away run defense EPA allowed",
+          "value": 0.0146,
+          "impact_logit": 0.1122,
+          "favors": "DEN"
+        }
+      ],
+      "imputed_inputs": [
+        "is_high_wind_outdoor"
+      ],
+      "result": null
+    },
+    {
+      "game_id": "2026_16_LA_SEA",
+      "season": 2026,
+      "week": 16,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-26T01:15:00Z",
+      "status": "scheduled",
+      "home_team": "SEA",
+      "away_team": "LA",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": true,
+        "is_high_wind": null,
+        "is_divisional": true
+      },
+      "net_rest_days": 1,
+      "market": {
+        "home_wp": 0.631,
+        "away_wp": 0.369,
+        "home_spread": -3.5,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-22T19:50:32Z"
+      },
+      "model": {
+        "home_wp": 0.4961,
+        "away_wp": 0.5039
+      },
+      "final": {
+        "home_wp": 0.5944,
+        "away_wp": 0.4056
+      },
+      "pick": {
+        "team": "SEA",
+        "side": "home",
+        "win_prob": 0.5944
+      },
+      "model_edge_pct": -13.49,
+      "value_team": "LA",
+      "value_edge_pct": 13.49,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": -0.0181,
+          "impact_logit": -0.1961,
+          "favors": "LA"
+        },
+        {
+          "feature": "home_qb_cpoe_pre",
+          "label": "Home starting QB CPOE",
+          "value": 5.8899,
+          "impact_logit": -0.1941,
+          "favors": "LA"
+        },
+        {
+          "feature": "away_off_pass_epa_pre",
+          "label": "Away offense EPA per dropback",
+          "value": 0.0975,
+          "impact_logit": -0.1521,
+          "favors": "LA"
+        }
+      ],
+      "imputed_inputs": [
+        "is_high_wind_outdoor"
+      ],
+      "result": null
+    },
+    {
+      "game_id": "2026_16_CIN_IND",
+      "season": 2026,
+      "week": 16,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-26T21:30:00Z",
+      "status": "scheduled",
+      "home_team": "IND",
+      "away_team": "CIN",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": null,
+        "is_high_wind": null,
+        "is_divisional": false
+      },
+      "net_rest_days": 0,
+      "market": {
+        "home_wp": 0.2535,
+        "away_wp": 0.7465,
+        "home_spread": 7.0,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-22T19:50:32Z"
+      },
+      "model": {
+        "home_wp": 0.2408,
+        "away_wp": 0.7592
+      },
+      "final": {
+        "home_wp": 0.25,
+        "away_wp": 0.75
+      },
+      "pick": {
+        "team": "CIN",
+        "side": "away",
+        "win_prob": 0.75
+      },
+      "model_edge_pct": 1.27,
+      "value_team": "CIN",
+      "value_edge_pct": 1.27,
+      "confidence_tier": "LOCK",
+      "top_drivers": [
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": -0.1202,
+          "impact_logit": -0.6427,
+          "favors": "CIN"
+        },
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": -0.0889,
+          "impact_logit": -0.2538,
+          "favors": "CIN"
+        },
+        {
+          "feature": "away_off_early_down_sr_pre",
+          "label": "Away early-down success rate",
+          "value": 0.5087,
+          "impact_logit": -0.1007,
+          "favors": "CIN"
+        }
+      ],
+      "imputed_inputs": [
+        "is_outdoor",
+        "is_high_wind_outdoor"
+      ],
+      "result": null
+    },
+    {
+      "game_id": "2026_16_WAS_MIN",
+      "season": 2026,
+      "week": 16,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-27T01:00:00Z",
+      "status": "scheduled",
+      "home_team": "MIN",
+      "away_team": "WAS",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": false,
+        "is_high_wind": false,
+        "is_divisional": false
+      },
+      "net_rest_days": 0,
+      "market": {
+        "home_wp": 0.7362,
+        "away_wp": 0.2638,
+        "home_spread": -7.0,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-22T19:50:32Z"
+      },
+      "model": {
+        "home_wp": 0.6474,
+        "away_wp": 0.3526
+      },
+      "final": {
+        "home_wp": 0.7121,
+        "away_wp": 0.2879
+      },
+      "pick": {
+        "team": "MIN",
+        "side": "home",
+        "win_prob": 0.7121
+      },
+      "model_edge_pct": -8.88,
+      "value_team": "WAS",
+      "value_edge_pct": 8.88,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": 0.0315,
+          "impact_logit": 0.1646,
+          "favors": "MIN"
+        },
+        {
+          "feature": "diff_qb_cpoe",
+          "label": "QB CPOE edge",
+          "value": 5.3032,
+          "impact_logit": -0.1555,
+          "favors": "WAS"
+        },
+        {
+          "feature": "away_qb_cpoe_pre",
+          "label": "Away starting QB CPOE",
+          "value": -5.4813,
+          "impact_logit": 0.1534,
+          "favors": "MIN"
+        }
+      ],
+      "imputed_inputs": [],
+      "result": null
+    },
+    {
+      "game_id": "2026_16_ARI_NO",
+      "season": 2026,
+      "week": 16,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-27T18:00:00Z",
+      "status": "scheduled",
+      "home_team": "NO",
+      "away_team": "ARI",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": false,
+        "is_high_wind": false,
+        "is_divisional": false
+      },
+      "net_rest_days": 0,
+      "market": {
+        "home_wp": 0.7044,
+        "away_wp": 0.2956,
+        "home_spread": -6.5,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-22T19:50:32Z"
+      },
+      "model": {
+        "home_wp": 0.7621,
+        "away_wp": 0.2379
+      },
+      "final": {
+        "home_wp": 0.7201,
+        "away_wp": 0.2799
+      },
+      "pick": {
+        "team": "NO",
+        "side": "home",
+        "win_prob": 0.7201
+      },
+      "model_edge_pct": 5.77,
+      "value_team": "NO",
+      "value_edge_pct": 5.77,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": 0.3906,
+          "impact_logit": 0.7281,
+          "favors": "NO"
+        },
+        {
+          "feature": "diff_qb_cpoe",
+          "label": "QB CPOE edge",
+          "value": 5.8282,
+          "impact_logit": -0.1675,
+          "favors": "ARI"
+        },
+        {
+          "feature": "away_off_early_down_sr_pre",
+          "label": "Away early-down success rate",
+          "value": 0.421,
+          "impact_logit": 0.1566,
+          "favors": "NO"
+        }
+      ],
+      "imputed_inputs": [],
+      "result": null
+    },
+    {
+      "game_id": "2026_16_CAR_PIT",
+      "season": 2026,
+      "week": 16,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-27T18:00:00Z",
+      "status": "scheduled",
+      "home_team": "PIT",
+      "away_team": "CAR",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": true,
+        "is_high_wind": null,
+        "is_divisional": false
+      },
+      "net_rest_days": 0,
+      "market": {
+        "home_wp": 0.4077,
+        "away_wp": 0.5923,
+        "home_spread": 3.0,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-22T19:50:32Z"
+      },
+      "model": {
+        "home_wp": 0.3892,
+        "away_wp": 0.6108
+      },
+      "final": {
+        "home_wp": 0.4027,
+        "away_wp": 0.5973
+      },
+      "pick": {
+        "team": "CAR",
+        "side": "away",
+        "win_prob": 0.5973
+      },
+      "model_edge_pct": 1.85,
+      "value_team": "CAR",
+      "value_edge_pct": 1.85,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": -0.1012,
+          "impact_logit": -0.4023,
+          "favors": "CAR"
+        },
+        {
+          "feature": "away_def_rush_epa_pre",
+          "label": "Away run defense EPA allowed",
+          "value": 0.075,
+          "impact_logit": -0.2663,
+          "favors": "CAR"
+        },
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": -0.0578,
+          "impact_logit": -0.2059,
+          "favors": "CAR"
+        }
+      ],
+      "imputed_inputs": [
+        "is_high_wind_outdoor"
+      ],
+      "result": null
+    },
+    {
+      "game_id": "2026_16_CLE_BAL",
+      "season": 2026,
+      "week": 16,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-27T18:00:00Z",
+      "status": "scheduled",
+      "home_team": "BAL",
+      "away_team": "CLE",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": true,
+        "is_high_wind": null,
+        "is_divisional": true
+      },
+      "net_rest_days": 0,
+      "market": {
+        "home_wp": 0.57,
+        "away_wp": 0.43,
+        "home_spread": -2.5,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-22T19:50:32Z"
+      },
+      "model": {
+        "home_wp": 0.3437,
+        "away_wp": 0.6563
+      },
+      "final": {
+        "home_wp": 0.5086,
+        "away_wp": 0.4914
+      },
+      "pick": {
+        "team": "BAL",
+        "side": "home",
+        "win_prob": 0.5086
+      },
+      "model_edge_pct": -22.63,
+      "value_team": "CLE",
+      "value_edge_pct": 22.63,
+      "confidence_tier": "STAT MISMATCH",
+      "top_drivers": [
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": -0.1141,
+          "impact_logit": -0.2791,
+          "favors": "CLE"
+        },
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": -0.0395,
+          "impact_logit": -0.1626,
+          "favors": "CLE"
+        },
+        {
+          "feature": "net_rush_epa_mismatch",
+          "label": "Net rushing EPA mismatch",
+          "value": -0.0074,
+          "impact_logit": -0.0946,
+          "favors": "CLE"
+        }
+      ],
+      "imputed_inputs": [
+        "is_high_wind_outdoor"
+      ],
+      "result": null
+    },
+    {
+      "game_id": "2026_16_LAC_MIA",
+      "season": 2026,
+      "week": 16,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-27T18:00:00Z",
+      "status": "scheduled",
+      "home_team": "MIA",
+      "away_team": "LAC",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": true,
+        "is_high_wind": null,
+        "is_divisional": false
+      },
+      "net_rest_days": -3,
+      "market": {
+        "home_wp": 0.3403,
+        "away_wp": 0.6597,
+        "home_spread": 4.0,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-22T19:50:32Z"
+      },
+      "model": {
+        "home_wp": 0.4618,
+        "away_wp": 0.5382
+      },
+      "final": {
+        "home_wp": 0.3733,
+        "away_wp": 0.6267
+      },
+      "pick": {
+        "team": "LAC",
+        "side": "away",
+        "win_prob": 0.6267
+      },
+      "model_edge_pct": -12.15,
+      "value_team": "MIA",
+      "value_edge_pct": 12.15,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": -0.0747,
+          "impact_logit": -0.263,
+          "favors": "LAC"
+        },
+        {
+          "feature": "home_off_early_down_sr_pre",
+          "label": "Home early-down success rate",
+          "value": 0.3544,
+          "impact_logit": -0.1692,
+          "favors": "LAC"
+        },
+        {
+          "feature": "away_def_pass_epa_pre",
+          "label": "Away pass defense EPA allowed",
+          "value": 0.1633,
+          "impact_logit": -0.1287,
+          "favors": "LAC"
+        }
+      ],
+      "imputed_inputs": [
+        "is_high_wind_outdoor"
+      ],
+      "result": null
+    },
+    {
+      "game_id": "2026_16_NE_NYJ",
+      "season": 2026,
+      "week": 16,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-27T18:00:00Z",
+      "status": "scheduled",
+      "home_team": "NYJ",
+      "away_team": "NE",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": true,
+        "is_high_wind": null,
+        "is_divisional": true
+      },
+      "net_rest_days": 1,
+      "market": {
+        "home_wp": 0.5468,
+        "away_wp": 0.4532,
+        "home_spread": -2.5,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-22T19:50:32Z"
+      },
+      "model": {
+        "home_wp": 0.646,
+        "away_wp": 0.354
+      },
+      "final": {
+        "home_wp": 0.5737,
+        "away_wp": 0.4263
+      },
+      "pick": {
+        "team": "NYJ",
+        "side": "home",
+        "win_prob": 0.5737
+      },
+      "model_edge_pct": 9.92,
+      "value_team": "NYJ",
+      "value_edge_pct": 9.92,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": 0.0398,
+          "impact_logit": 0.3407,
+          "favors": "NYJ"
+        },
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": -0.0439,
+          "impact_logit": -0.2545,
+          "favors": "NE"
+        },
+        {
+          "feature": "home_def_rush_epa_pre",
+          "label": "Home run defense EPA allowed",
+          "value": -0.124,
+          "impact_logit": 0.1858,
+          "favors": "NYJ"
+        }
+      ],
+      "imputed_inputs": [
+        "is_high_wind_outdoor"
+      ],
+      "result": null
+    },
+    {
+      "game_id": "2026_16_TB_ATL",
+      "season": 2026,
+      "week": 16,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-27T18:00:00Z",
+      "status": "scheduled",
+      "home_team": "ATL",
+      "away_team": "TB",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": null,
+        "is_high_wind": null,
+        "is_divisional": true
+      },
+      "net_rest_days": 0,
+      "market": {
+        "home_wp": 0.4186,
+        "away_wp": 0.5814,
+        "home_spread": 3.0,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-22T19:50:32Z"
+      },
+      "model": {
+        "home_wp": 0.5209,
+        "away_wp": 0.4791
+      },
+      "final": {
+        "home_wp": 0.4464,
+        "away_wp": 0.5536
+      },
+      "pick": {
+        "team": "TB",
+        "side": "away",
+        "win_prob": 0.5536
+      },
+      "model_edge_pct": -10.23,
+      "value_team": "ATL",
+      "value_edge_pct": 10.23,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "home_off_pass_epa_pre",
+          "label": "Home offense EPA per dropback",
+          "value": -0.1448,
+          "impact_logit": -0.4313,
+          "favors": "TB"
+        },
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": -0.1647,
+          "impact_logit": -0.2449,
+          "favors": "TB"
+        },
+        {
+          "feature": "away_qb_cpoe_pre",
+          "label": "Away starting QB CPOE",
+          "value": -4.4707,
+          "impact_logit": 0.1983,
+          "favors": "ATL"
+        }
+      ],
+      "imputed_inputs": [
+        "is_outdoor",
+        "is_high_wind_outdoor"
+      ],
+      "result": null
+    },
+    {
+      "game_id": "2026_16_TEN_LV",
+      "season": 2026,
+      "week": 16,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-27T21:05:00Z",
+      "status": "scheduled",
+      "home_team": "LV",
+      "away_team": "TEN",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": false,
+        "is_high_wind": false,
+        "is_divisional": false
+      },
+      "net_rest_days": 0,
+      "market": {
+        "home_wp": 0.5744,
+        "away_wp": 0.4256,
+        "home_spread": -2.5,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-22T19:50:32Z"
+      },
+      "model": {
+        "home_wp": 0.321,
+        "away_wp": 0.679
+      },
+      "final": {
+        "home_wp": 0.5056,
+        "away_wp": 0.4944
+      },
+      "pick": {
+        "team": "LV",
+        "side": "home",
+        "win_prob": 0.5056
+      },
+      "model_edge_pct": -25.34,
+      "value_team": "TEN",
+      "value_edge_pct": 25.34,
+      "confidence_tier": "STAT MISMATCH",
+      "top_drivers": [
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": -0.0948,
+          "impact_logit": -0.4022,
+          "favors": "TEN"
+        },
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": -0.1375,
+          "impact_logit": -0.3195,
+          "favors": "TEN"
+        },
+        {
+          "feature": "home_def_pass_epa_pre",
+          "label": "Home pass defense EPA allowed",
+          "value": 0.3013,
+          "impact_logit": -0.2203,
+          "favors": "TEN"
+        }
+      ],
+      "imputed_inputs": [],
+      "result": null
+    },
+    {
+      "game_id": "2026_16_SF_KC",
+      "season": 2026,
+      "week": 16,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-27T21:25:00Z",
+      "status": "scheduled",
+      "home_team": "KC",
+      "away_team": "SF",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": true,
+        "is_high_wind": null,
+        "is_divisional": false
+      },
+      "net_rest_days": -4,
+      "market": {
+        "home_wp": 0.3891,
+        "away_wp": 0.6109,
+        "home_spread": 3.0,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-22T19:50:32Z"
+      },
+      "model": {
+        "home_wp": 0.4035,
+        "away_wp": 0.5965
+      },
+      "final": {
+        "home_wp": 0.393,
+        "away_wp": 0.607
+      },
+      "pick": {
+        "team": "SF",
+        "side": "away",
+        "win_prob": 0.607
+      },
+      "model_edge_pct": -1.44,
+      "value_team": "KC",
+      "value_edge_pct": 1.44,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": -0.287,
+          "impact_logit": -0.3786,
+          "favors": "SF"
+        },
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": -0.0472,
+          "impact_logit": -0.1383,
+          "favors": "SF"
+        },
+        {
+          "feature": "away_def_pass_epa_pre",
+          "label": "Away pass defense EPA allowed",
+          "value": -0.0684,
+          "impact_logit": -0.1305,
+          "favors": "SF"
+        }
+      ],
+      "imputed_inputs": [
+        "is_high_wind_outdoor"
+      ],
+      "result": null
+    },
+    {
+      "game_id": "2026_16_JAX_DAL",
+      "season": 2026,
+      "week": 16,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-28T01:20:00Z",
+      "status": "scheduled",
+      "home_team": "DAL",
+      "away_team": "JAX",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": null,
+        "is_high_wind": null,
+        "is_divisional": false
+      },
+      "net_rest_days": 0,
+      "market": {
+        "home_wp": 0.352,
+        "away_wp": 0.648,
+        "home_spread": 3.5,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-22T19:50:32Z"
+      },
+      "model": {
+        "home_wp": 0.5167,
+        "away_wp": 0.4833
+      },
+      "final": {
+        "home_wp": 0.3967,
+        "away_wp": 0.6033
+      },
+      "pick": {
+        "team": "JAX",
+        "side": "away",
+        "win_prob": 0.6033
+      },
+      "model_edge_pct": -16.47,
+      "value_team": "DAL",
+      "value_edge_pct": 16.47,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": 0.0765,
+          "impact_logit": 0.4391,
+          "favors": "DAL"
+        },
+        {
+          "feature": "home_def_rush_epa_pre",
+          "label": "Home run defense EPA allowed",
+          "value": 0.0885,
+          "impact_logit": -0.3967,
+          "favors": "JAX"
+        },
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": -0.1783,
+          "impact_logit": -0.355,
+          "favors": "JAX"
+        }
+      ],
+      "imputed_inputs": [
+        "is_outdoor",
+        "is_high_wind_outdoor"
+      ],
+      "result": null
+    },
+    {
+      "game_id": "2026_16_NYG_DET",
+      "season": 2026,
+      "week": 16,
+      "game_type": "REG",
+      "kickoff_utc": "2026-12-29T01:15:00Z",
+      "status": "scheduled",
+      "home_team": "DET",
+      "away_team": "NYG",
+      "venue": {
+        "is_neutral_site": false,
+        "is_outdoor": false,
+        "is_high_wind": false,
+        "is_divisional": false
+      },
+      "net_rest_days": 0,
+      "market": {
+        "home_wp": 0.7012,
+        "away_wp": 0.2988,
+        "home_spread": -5.5,
+        "source": "odds_api",
+        "method": "h2h",
+        "books": 6,
+        "as_of": "2026-12-22T19:50:32Z"
+      },
+      "model": {
+        "home_wp": 0.7404,
+        "away_wp": 0.2596
+      },
+      "final": {
+        "home_wp": 0.7118,
+        "away_wp": 0.2882
+      },
+      "pick": {
+        "team": "DET",
+        "side": "home",
+        "win_prob": 0.7118
+      },
+      "model_edge_pct": 3.92,
+      "value_team": "DET",
+      "value_edge_pct": 3.92,
+      "confidence_tier": "LEAN",
+      "top_drivers": [
+        {
+          "feature": "diff_early_down_sr",
+          "label": "Early-down success rate edge",
+          "value": 0.1018,
+          "impact_logit": 0.5488,
+          "favors": "DET"
+        },
+        {
+          "feature": "net_pass_epa_mismatch",
+          "label": "Net passing EPA mismatch",
+          "value": 0.2178,
+          "impact_logit": 0.4392,
+          "favors": "DET"
+        },
+        {
+          "feature": "home_off_pass_epa_pre",
+          "label": "Home offense EPA per dropback",
+          "value": 0.1891,
+          "impact_logit": 0.1486,
+          "favors": "DET"
+        }
+      ],
+      "imputed_inputs": [],
+      "result": null
+    }
+  ]
+}
